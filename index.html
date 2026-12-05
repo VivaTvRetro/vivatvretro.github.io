@@ -285,6 +285,49 @@
                 </div>
             </div>
         </div>
+<div class="box" id="ramowka">
+  <div class="box-header blue">🕒 RAMÓWKA DNIA - VIVA POLSKA</div>
+  <div class="box-content" id="lista-programow">
+    <div class="program-row" data-start="6" data-end="10" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
+      <div><strong style="color: #ffcc00;">06:00</strong> - <strong>PORANNY BUDZIK VIVA</strong><br><span style="color: #b0c4de;">Energetyczne hity na dobry początek dnia</span></div>
+      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+    </div>
+    <div class="program-row" data-start="10" data-end="14" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
+      <div><strong style="color: #ffcc00;">10:00</strong> - <strong>100% VIVA</strong><br><span style="color: #b0c4de;">Największe klasyki lat 2000 i nowości</span></div>
+      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+    </div>
+    <div class="program-row" data-start="14" data-end="17" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
+      <div><strong style="color: #ffcc00;">14:00</strong> - <strong>PLANET VIVA</strong><br><span style="color: #b0c4de;">Przegląd światowych list przebojów</span></div>
+      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+    </div>
+    <div class="program-row" data-start="17" data-end="20" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
+      <div><strong style="color: #ffcc00;">17:00</strong> - <strong>POWER LISTA</strong><br><span style="color: #b0c4de;">Najgorętsze numery i wasze głosy</span></div>
+      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+    </div>
+    <div class="program-row" data-start="20" data-end="22" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
+      <div><strong style="color: #ffcc00;">20:00</strong> - <strong>CLUB ROTATION</strong><br><span style="color: #b0c4de;">Klubowe klasyki, dance i sety DJ-skie</span></div>
+      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+    </div>
+    <div class="program-row" data-start="22" data-end="6" style="padding: 6px; display: flex; justify-content: space-between; align-items: center;">
+      <div><strong style="color: #ffcc00;">22:00</strong> - <strong>VIVA NIGHT</strong><br><span style="color: #b0c4de;">Nocne granie, R&B i spokojniejsze klimaty</span></div>
+      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const teraz = new Date().getHours();
+  document.querySelectorAll('.program-row').forEach(row => {
+    const start = parseInt(row.dataset.start);
+    const end = parseInt(row.dataset.end);
+    const czyTrwa = start < end ? (teraz >= start && teraz < end) : (teraz >= start || teraz < end);
+    if (czyTrwa) {
+      row.style.backgroundColor = '#0c2d63';
+      row.style.borderLeft = '4px solid #ffcc00';
+      row.querySelector('.live-badge').style.display = 'inline-block';
+    }
+  });
+</script>
 
         <div class="right-col">
             <div class="box" id="glosowanie">
