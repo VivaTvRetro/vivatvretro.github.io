@@ -1,345 +1,508 @@
-        <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VIVA POLSKA RETRO - Oficjalny Portal Muzyczny</title>
-    <style>
-        body {
-            background-color: #002b5c;
-            background-image: radial-gradient(#004080 1px, transparent 1px);
-            background-size: 16px 16px;
-            font-family: Verdana, Arial, Helvetica, sans-serif;
-            font-size: 12px;
-            color: #ffffff;
-            margin: 0;
-            padding: 15px;
-        }
-        .container {
-            max-width: 920px;
-            margin: 0 auto;
-            background-color: #001f42;
-            border: 3px solid #ffcc00;
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
-        }
-        .header {
-            background: linear-gradient(90deg, #0055a5 0%, #0077cc 50%, #0055a5 100%);
-            padding: 15px 20px;
-            border-bottom: 3px solid #ffcc00;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-        .logo-box {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .viva-triangles {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-        }
-        .tri-down {
-            width: 0;
-            height: 0;
-            border-left: 16px solid transparent;
-            border-right: 16px solid transparent;
-            border-top: 28px solid #00aaff;
-        }
-        .tri-up {
-            width: 0;
-            height: 0;
-            border-left: 16px solid transparent;
-            border-right: 16px solid transparent;
-            border-bottom: 28px solid #ffcc00;
-        }.viva-triangles *:nth-child(4) {
-    border-bottom-color: #00aaff !important;
-        }
-            
-        .site-title {
-            font-size: 24px;
-            font-weight: bold;
-            letter-spacing: 2px;
-            color: #ffffff;
-            text-shadow: 2px 2px 0px #000000;
-            margin: 0;
-        }
-        .site-subtitle {
-            color: #ffcc00;
-            font-size: 11px;
-            font-weight: bold;
-            margin: 2px 0 0 0;
-        }
-        .ticker {
-            background-color: #ffcc00;
-            color: #001f42;
-            font-weight: bold;
-            padding: 5px 0;
-            border-bottom: 2px solid #000000;
-            font-size: 12px;
-        }
-        .nav {
-            background-color: #003366;
-            border-bottom: 2px solid #0077cc;
-            padding: 6px 15px;
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-        .nav a {
-            background-color: #0055a5;
-            color: #ffffff;
-            text-decoration: none;
-            padding: 5px 12px;
-            border: 1px solid #66b2ff;
-            font-weight: bold;
-            font-size: 11px;
-        }
-        .main-grid {
-            display: flex;
-            flex-wrap: wrap;
-            padding: 15px;
-            gap: 15px;
-        }
-        .left-col {
-            flex: 2;
-            min-width: 280px;
-        }
-        .right-col {
-            flex: 1;
-            min-width: 250px;
-        }
-        .box {
-            background-color: #002b5c;
-            border: 1px solid #3399ff;
-            margin-bottom: 15px;
-        }
-        .box-header {
-            background: linear-gradient(90deg, #ffcc00, #ffaa00);
-            color: #001f42;
-            font-weight: bold;
-            padding: 6px 10px;
-            font-size: 12px;
-            text-transform: uppercase;
-            border-bottom: 1px solid #000000;
-        }
-        .box-header.blue {
-            background: linear-gradient(90deg, #0066cc, #004488);
-            color: #ffffff;
-            border-bottom: 1px solid #3399ff;
-        }
-        .box-content {
-            padding: 12px;
-        }
-        .tv-screen {
-            background: radial-gradient(circle, #004080 0%, #001026 100%);
-            border: 3px solid #000000;
-            padding: 25px 15px;
-            text-align: center;
-        }
-        .tv-screen h2 {
-            color: #ffcc00;
-            margin: 0 0 8px 0;
-            font-size: 18px;
-            text-shadow: 1px 1px 0 #000;
-        }
-        .watch-live-btn {
-            display: inline-block;
-            margin-top: 12px;
-            background: #ffcc00;
-            color: #001f42;
-            text-decoration: none;
-            font-weight: bold;
-            padding: 12px 20px;
-            border: 2px outset #ffffff;
-            font-size: 13px;
-            text-transform: uppercase;
-        }
-        .form-group {
-            margin-bottom: 10px;
-        }
-        .form-group label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 4px;
-            color: #ffcc00;
-        }
-        .form-group input {
-            width: 100%;
-            box-sizing: border-box;
-            padding: 6px;
-            background-color: #00152e;
-            border: 1px solid #66b2ff;
-            color: #ffffff;
-            font-family: Verdana, sans-serif;
-            font-size: 12px;
-        }
-        .btn-vote {
-            background-color: #ffcc00;
-            color: #001f42;
-            border: 2px outset #ffffff;
-            padding: 8px 15px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            font-size: 12px;
-            text-transform: uppercase;
-        }
-        .vote-success {
-            display: none;
-            background-color: #004d1a;
-            border: 1px solid #00ff55;
-            color: #ffffff;
-            padding: 10px;
-            margin-top: 10px;
-            font-weight: bold;
-            text-align: center;
-        }
-        table.schedule {
-            width: 100%;
-            border-collapse: collapse;
-        }
-        table.schedule td {
-            padding: 6px;
-            border-bottom: 1px dashed #336699;
-        }
-        table.schedule td.time {
-            color: #ffcc00;
-            font-weight: bold;
-            width: 55px;
-        }
-        .footer {
-            background-color: #00152e;
-            border-top: 2px solid #0055a5;
-            padding: 12px;
-            text-align: center;
-            font-size: 11px;
-            color: #88bbee;
-        }
-        .badge {
-            display: inline-block;
-            background: #cc0000;
-            color: #fff;
-            padding: 2px 6px;
-            font-size: 10px;
-            font-weight: bold;
-            border-radius: 2px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIVA POLSKA – Twoja Telewizja Muzyczna</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #f4f4f6;
+      color: #111111;
+      line-height: 1.5;
+    }
+    .top-clock-bar {
+      background-color: #111111;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      border-bottom: 2px solid #ffd700;
+    }
+    .top-clock-bar span.gold { color: #ffd700; }
+
+    header {
+      background-color: #ffffff;
+      border-bottom: 3px solid #111111;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .viva-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .tri-down {
+      width: 0; height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-top: 28px solid #111111;
+    }
+    .tri-up {
+      width: 0; height: 0;
+      border-left: 16px solid transparent;
+      border-right: 16px solid transparent;
+      border-bottom: 28px solid #111111;
+    }
+    .brand-title {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #111111;
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #666666;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .live-pill {
+      display: inline-block;
+      background: #e60023;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+    .ticker {
+      background: #222228;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      text-align: center;
+      letter-spacing: 0.5px;
+    }
+    .ticker span { color: #ffd700; }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (min-width: 640px) {
+      .nav-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    .nav-btn {
+      display: block;
+      background: #ffffff;
+      color: #111111;
+      border: 2px solid #111111;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 10px 8px;
+      text-transform: uppercase;
+      transition: 0.2s;
+    }
+    .nav-btn:hover, .nav-btn.primary {
+      background: #111111;
+      color: #ffffff;
+    }
+
+    .card {
+      background: #ffffff;
+      border: 1px solid #dddddd;
+      border-top: 4px solid #111111;
+      margin-bottom: 18px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eeeeee;
+      padding-bottom: 8px;
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      background: #000000;
+      overflow: hidden;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    .countdown-box {
+      background: linear-gradient(135deg, #111111 0%, #2a2a35 100%);
+      color: #ffffff;
+      text-align: center;
+      padding: 18px 12px;
+      margin-bottom: 18px;
+      border-bottom: 4px solid #ffd700;
+    }
+    .countdown-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      color: #ffd700;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .countdown-timer {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+    }
+
+    .schedule-block { display: none; }
+    .schedule-block.visible { display: block; }
+
+    .schedule-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 8px;
+      border-bottom: 1px solid #eeeeee;
+      font-size: 13px;
+    }
+    .schedule-row:last-child { border-bottom: none; }
+    .schedule-time { font-weight: 900; width: 65px; color: #111111; }
+    .schedule-info { flex: 1; padding: 0 8px; }
+    .schedule-info strong { display: block; font-size: 14px; }
+    .schedule-info small { color: #666666; }
+    .now-badge {
+      display: none;
+      background: #e60023;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 3px 7px;
+      border-radius: 3px;
+      text-transform: uppercase;
+    }
+    .schedule-row.active {
+      background: #fff8dc;
+      border-left: 4px solid #111111;
+    }
+    .schedule-row.active .now-badge { display: inline-block; }
+
+    .cta-btn {
+      display: inline-block;
+      background: #111111;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 12px 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 8px;
+    }
+    footer {
+      text-align: center;
+      font-size: 11px;
+      color: #777777;
+      padding: 20px 10px;
+      border-top: 1px solid #dddddd;
+      margin-top: 20px;
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <div class="logo-box">
-            <div class="viva-triangles">
-                <div class="tri-down"></div>
-                <div class="tri-up"></div>
-                <div class="tri-down"></div>
-                <div class="tri-up"></div>
-            </div>
-            <div>
-                <h1 class="site-title">VIVA POLSKA RETRO</h1>
-                <p class="site-subtitle">TWOJA MUZYCZNA TELEWIZJA W INTERNECIE • KLASYKI LAT 2000 &amp; NOWOŚCI</p>
-            </div>
+
+  <div class="top-clock-bar">
+    <div id="liveDate">📅 Ładowanie daty...</div>
+    <div>🕒 Czas antenowy: <span class="gold" id="liveClock">--:--:--</span></div>
+  </div>
+
+  <header>
+    <div class="viva-logo">
+      <div class="tri-down"></div>
+      <div class="tri-up"></div>
+      <div class="tri-down"></div>
+      <div class="tri-up"></div>
+    </div>
+    <div class="brand-title">VIVA POLSKA</div>
+    <div class="brand-sub">Twoja Muzyczna Telewizja • Klasyki & Hity</div>
+    <div class="live-pill">● Nadajemy na żywo</div>
+  </header>
+
+  <div class="ticker">
+    <span>VIVA POLSKA NA ŻYWO!</span> • VIVA POBUDKA • VIVA SOUNDS • VIVA DANCE • 100% VIVA • VIVA DJ NIGHT (Pt–Sob 21:00–05:00) • VIVA NIGHT SOUNDS!
+  </div>
+
+  <div class="container">
+    <div class="nav-grid">
+      <a href="#stream" class="nav-btn primary">📺 Oglądaj Live</a>
+      <a href="#ramowka" class="nav-btn">🕒 Ramówka</a>
+      <a href="#gettheclip" class="nav-btn">🎵 Get The Clip</a>
+      <a href="https://twitch.tv" target="_blank" class="nav-btn">💬 Czat Twitch</a>
+    </div>
+
+    <div class="countdown-box" id="nyBox">
+      <div class="countdown-label">🥂 Odliczamy do Nowego Roku 2027 w VIVA Polska</div>
+      <div class="countdown-timer" id="nyCountdown">Ładowanie zegara...</div>
+    </div>
+
+    <div class="card" id="stream">
+      <div class="card-title">
+        <span>📺 VIVA POLSKA – Transmisja na żywo</span>
+        <span style="font-size: 11px; color: #e60023;">LIVE HD</span>
+      </div>
+      <div class="video-wrap">
+        <iframe
+          src="https://player.twitch.tv/?channel=vivapoolskatv&parent=vivatvretro.github.io
+                
+          allowfullscreen="true">
+        </iframe>
+      </div>
+      <p style="font-size: 12px; color: #555; margin-top: 10px;">
+        Brak dźwięku? Kliknij ikonę głośnika w rogu odtwarzacza lub wejdź bezpośrednio na <a href="https://twitch.tv" target="_blank" style="color:#111; font-weight:bold;">twitch.tv/vivapoolskatv</a>.
+      </p>
+    </div>
+
+    <div class="card" id="ramowka">
+      <div class="card-title">
+        <span>🕒 Ramówka VIVA Polska</span>
+        <span style="font-size: 11px; color: #666;" id="dayTypeLabel">Program dnia</span>
+      </div>
+
+      <!-- NIEDZIELA - CZWARTEK -->
+      <div class="schedule-block" id="ramowka-tydzien">
+        <div class="schedule-row" id="wk-pobudka">
+          <div class="schedule-time">05:00</div>
+          <div class="schedule-info">
+            <strong>☀️ VIVA POBUDKA</strong>
+            <small>Poranna dawka największych przebojów na dobry start dnia</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
         </div>
-        <div>
-            <span class="badge">● NA ŻYWO</span>
+
+        <div class="schedule-row" id="wk-sounds">
+          <div class="schedule-time">10:00</div>
+          <div class="schedule-info">
+            <strong>VIVA SOUNDS</strong>
+            <small>Najlepsza muzyka w ciągu dnia</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
         </div>
-    </div>
 
-    <div class="ticker">
-        <marquee scrollamount="5">
-            +++ WITAMY NA STRONIE VIVA POLSKA RETRO! +++ 31 GRUDNIA 2026 ROKU ZAPRASZAMY NA LISTĘ PRZEBOJÓW „1500sto900”, KTÓRA WRACA PO LATACH NA NASZ RETRO KANAŁ VIVA! +++ ZGŁOŚ SWOJE ULUBIONE KLASYKI W BRAMCE PONIŻEJ! +++
-        </marquee>
-    </div>
-
-    <div class="nav">
-        <a href="https://twitch.tv" target="_blank">📺 OGLĄDAJ NA ŻYWO</a>
-        <a href="#glosowanie">🔥 BRAMKA 1500sto900</a>
-        <a href="#ramowka">🕒 RAMÓWKA DNIA</a>
-        <a href="https://twitch.tv/vivapoolskatv" target="_blank">💬 CZAT NA TWITCHU</a>
-    </div>
-
-    <div class="main-grid">
-        <div class="left-col">
-            <div class="box" id="stream">
-                <div class="box-header blue">📺 VIVA POLSKA RETRO – TRANSMISJA NA ŻYWO (100% VIVA)</div>
-                <div class="box-content">
-                    <div class="tv-screen">
-                        <div style="position: relative; width: 100%; padding-bottom: 56.25%; height: 0; overflow: hidden; background: #000;">
-  <iframe
-    src="https://player.twitch.tv/?channel=vivapoolskatv&parent=vivatvretro.github.io"    
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;"
-    allowfullscreen>
-  </iframe>
-</div>
-
-                    </div>
-                </div>
-            </div>
-
-            <div class="box">
-                <div class="box-header blue">📰 NEWSY Z ANTENY VIVA POLSKA</div>
-                <div class="box-content">
-                    <p><strong style="color: #ffcc00;">[31 GRUDNIA 2026] Wielki powrót listy „1500sto900”!</strong><br>
-                    31 grudnia 2026 roku zapraszamy Was na listę przebojów „1500sto900”, która wraca po latach na nasz retro kanał VIVA! Korzystajcie z bramki internetowej poniżej i wpisujcie swoje typy!</p>
-                    <hr style="border: 0; border-top: 1px dashed #336699;">
-                    <p style="margin-bottom: 0;"><strong style="color: #ffcc00;">[INFO] Najlepsza muzyka 24/7</strong><br>
-                    W naszej ramówce łączymy złote klasyki z lat 2000 (Britney Spears, Crazy Frog, Kalwi &amp; Remi, Bomfunk MC's) z najświeższymi klubowymi brzmieniami.</p>
-                </div>
-            </div>
+        <div class="schedule-row" id="wk-dance">
+          <div class="schedule-time">15:00</div>
+          <div class="schedule-info">
+            <strong>💃 VIVA DANCE</strong>
+            <small>Popołudniowa dawka tanecznych klasyków i hitów dance</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
         </div>
-<div class="box" id="ramowka">
-  <div class="box-header blue">🕒 RAMÓWKA DNIA - VIVA POLSKA</div>
-  <div class="box-content" id="lista-programow">
-    <div class="program-row" data-start="6" data-end="10" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
-      <div><strong style="color: #ffcc00;">06:00</strong> - <strong>PORANNY BUDZIK VIVA</strong><br><span style="color: #b0c4de;">Energetyczne hity na dobry początek dnia</span></div>
-      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+
+        <div class="schedule-row" id="wk-100">
+          <div class="schedule-time">18:00</div>
+          <div class="schedule-info">
+            <strong>100% VIVA</strong>
+            <small>Wieczorne granie na żywo z czatem i życzeniami widzów</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
+        </div>
+
+        <div class="schedule-row" id="wk-night">
+          <div class="schedule-time">22:00</div>
+          <div class="schedule-info">
+            <strong>VIVA NIGHT SOUNDS (Nd–Czw, 22:00–05:00)</strong>
+            <small>Nocna dawka klasyków z archiwum VIVY do 5 rano</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
+        </div>
+      </div>
+
+      <!-- PIĄTEK - SOBOTA -->
+      <div class="schedule-block" id="ramowka-weekend">
+        <div class="schedule-row" id="we-pobudka">
+          <div class="schedule-time">05:00</div>
+          <div class="schedule-info">
+            <strong>☀️ VIVA POBUDKA</strong>
+            <small>Poranek po nocnej imprezie z największymi przebojami</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
+        </div>
+
+        <div class="schedule-row" id="we-sounds">
+          <div class="schedule-time">10:00</div>
+          <div class="schedule-info">
+            <strong>VIVA SOUNDS</strong>
+            <small>Najlepsza muzyka w ciągu dnia</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
+        </div>
+
+        <div class="schedule-row" id="we-dance">
+          <div class="schedule-time">14:00</div>
+          <div class="schedule-info">
+            <strong>💃 VIVA DANCE (Weekend)</strong>
+            <small>Popołudniowa rozgrzewka taneczna w piątek i sobotę</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
+        </div>
+
+        <div class="schedule-row" id="we-100">
+          <div class="schedule-time">19:00</div>
+          <div class="schedule-info">
+            <strong>100% VIVA (19:00–21:00)</strong>
+            <small>2 godziny największych hitów i życzeń widzów przed imprezą!</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
+        </div>
+
+        <div class="schedule-row" id="we-dj">
+          <div class="schedule-time">21:00</div>
+          <div class="schedule-info">
+            <strong>🔥 VIVA DJ NIGHT (Pt–Sob, 21:00–05:00)</strong>
+            <small>Całonocna impreza klubowa, dance i parkietowe klasyki aż do 05:00!</small>
+          </div>
+          <span class="now-badge">NA ŻYWO</span>
+        </div>
+      </div>
     </div>
-    <div class="program-row" data-start="10" data-end="14" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
-      <div><strong style="color: #ffcc00;">10:00</strong> - <strong>100% VIVA</strong><br><span style="color: #b0c4de;">Największe klasyki lat 2000 i nowości</span></div>
-      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+
+    <div class="card" id="gettheclip">
+      <div class="card-title">
+        <span>🎵 GET THE CLIP – Wyślij swój teledysk!</span>
+      </div>
+      <p style="font-size: 13px; color: #333;">
+        Chcesz usłyszeć swój ulubiony klasyk z dawnej VIVY w paśmie <strong>100% VIVA</strong>, <strong>VIVA DANCE</strong> lub <strong>VIVA DJ NIGHT</strong>? Wyślij propozycję tytułu do naszej redakcji muzycznej (obsługuje wydawca Marcin & ekipa VIVA Polska):
+      </p>
+      <a href="mailto:vivapolska7@gmail.com" class="cta-btn">
+        📩 Wyślij typ: vivapolska7@gmail.com
+      </a>
     </div>
-    <div class="program-row" data-start="14" data-end="17" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
-      <div><strong style="color: #ffcc00;">14:00</strong> - <strong>PLANET VIVA</strong><br><span style="color: #b0c4de;">Przegląd światowych list przebojów</span></div>
-      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
-    </div>
-    <div class="program-row" data-start="17" data-end="20" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
-      <div><strong style="color: #ffcc00;">17:00</strong> - <strong>POWER LISTA</strong><br><span style="color: #b0c4de;">Najgorętsze numery i wasze głosy</span></div>
-      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
-    </div>
-    <div class="program-row" data-start="20" data-end="22" style="padding: 6px; border-bottom: 1px solid #0a2a5c; display: flex; justify-content: space-between; align-items: center;">
-      <div><strong style="color: #ffcc00;">20:00</strong> - <strong>CLUB ROTATION</strong><br><span style="color: #b0c4de;">Klubowe klasyki, dance i sety DJ-skie</span></div>
-      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
-    </div>
-    <div class="program-row" data-start="22" data-end="6" style="padding: 6px; display: flex; justify-content: space-between; align-items: center;">
-      <div><strong style="color: #ffcc00;">22:00</strong> - <strong>VIVA NIGHT SOUNDS</strong><br><span style="color: #b0c4de;">Nocne granie, R&B i spokojniejsze klimaty</span></div>
-      <span class="live-badge" style="display: none; background: #e60000; color: white; font-size: 10px; font-weight: bold; padding: 2px 6px;">TERAZ</span>
+
+    <div class="card">
+      <div class="card-title">
+        <span>📢 Zapowiedzi antenowe VIVA Polska</span>
+      </div>
+      <p style="font-size: 13px; margin-bottom: 6px;">
+        <strong>🥂 DZIŚ (31.12.2026) – VIVA SYLWESTER 2026/2027:</strong> Wieczorem gramy wielką imprezę sylwestrową aż do Nowego Roku!
+      </p>
+      <p style="font-size: 13px; margin-bottom: 6px;">
+        <strong>❤️ WKRÓTCE – VIVA WALENTYNKI 2027 (Luty 2027):</strong> Szykujemy specjalne pasmo najpiękniejszych miłosnych klasyków i duetów wszech czasów!
+      </p>
+      <p style="font-size: 13px;">
+        <strong>📺 Oglądaj nas na Smart TV:</strong> Wyszukaj kanał <strong>vivapoolskatv</strong> w aplikacji Twitch na swoim telewizorze!
+      </p>
     </div>
   </div>
-</div>
 
-<script>
-  const teraz = new Date().getHours();
-  document.querySelectorAll('.program-row').forEach(row => {
-    const start = parseInt(row.dataset.start);
-    const end = parseInt(row.dataset.end);
-    const czyTrwa = start < end ? (teraz >= start && teraz < end) : (teraz >= start || teraz < end);
-    if (czyTrwa) {
-      row.style.backgroundColor = '#0c2d63';
-      row.style.borderLeft = '4px solid #ffcc00';
-      row.querySelector('.live-badge').style.display = 'inline-block';
+  <footer>
+    VIVA POLSKA – Fanowski projekt telewizji muzycznej • Kontakt redakcyjny: vivapolska7@gmail.com<br>
+    © 2026/2027 VIVA Polska TV
+  </footer>
+
+  <script>
+    function updateStationStatus() {
+      const now = new Date();
+      const dniTygodnia = ['Niedziela', 'Poniedziałek', 'Wtorek', 'Środa', 'Czwartek', 'Piątek', 'Sobota'];
+      const miesiace = ['stycznia', 'lutego', 'marca', 'kwietnia', 'maja', 'czerwca', 'lipca', 'sierpnia', 'września', 'października', 'listopada', 'grudnia'];
+
+      const d = now.getDay();
+      const dzienTyg = dniTygodnia[d];
+      const dzien = now.getDate();
+      const miesiac = miesiace[now.getMonth()];
+      const rok = now.getFullYear();
+      const h = now.getHours();
+
+      const hh = String(h).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+
+      document.getElementById('liveDate').innerText = '📅 ' + dzienTyg + ', ' + dzien + ' ' + miesiac + ' ' + rok;
+      document.getElementById('liveClock').innerText = hh + ':' + mm + ':' + ss;
+
+      document.querySelectorAll('.schedule-row').forEach(r => r.classList.remove('active'));
+      document.getElementById('ramowka-tydzien').classList.remove('visible');
+      document.getElementById('ramowka-weekend').classList.remove('visible');
+
+      const czyWeekend = (d === 5 || d === 6 || (d === 0 && h < 5));
+
+      if (czyWeekend) {
+        document.getElementById('ramowka-weekend').classList.add('visible');
+        document.getElementById('dayTypeLabel').innerText = 'Ramówka Weekendowa (Pt–Sob)';
+
+        if (h >= 21 || h < 5) {
+          document.getElementById('we-dj').classList.add('active');
+        } else if (h >= 5 && h < 10) {
+          document.getElementById('we-pobudka').classList.add('active');
+        } else if (h >= 10 && h < 14) {
+          document.getElementById('we-sounds').classList.add('active');
+        } else if (h >= 14 && h < 19) {
+          document.getElementById('we-dance').classList.add('active');
+        } else {
+          document.getElementById('we-100').classList.add('active');
+        }
+      } else {
+        document.getElementById('ramowka-tydzien').classList.add('visible');
+        document.getElementById('dayTypeLabel').innerText = 'Ramówka Tygodniowa (Nd–Czw)';
+
+        if (h >= 5 && h < 10) {
+          document.getElementById('wk-pobudka').classList.add('active');
+        } else if (h >= 10 && h < 15) {
+          document.getElementById('wk-sounds').classList.add('active');
+        } else if (h >= 15 && h < 18) {
+          document.getElementById('wk-dance').classList.add('active');
+        } else if (h >= 18 && h < 22) {
+          document.getElementById('wk-100').classList.add('active');
+        } else {
+          document.getElementById('wk-night').classList.add('active');
+        }
+      }
     }
-  });
-</script>
+    setInterval(updateStationStatus, 1000);
+    updateStationStatus();
 
-        <div class="right-col">
-            <div class="box" id="glosowanie">
-                <div class="box-header">🔥 BRAMKA GŁOSOWANIA: 1500sto900</div>
-                <div class="box-content">
-                    <p style="margin-top: 0;">Wpisz do 3 ulubionych utworów na sylwestrowe notowanie (31.12.2026):</p>
-                    <form id="voteForm" onsubmit="submitVote(event)">
-                        <div class="form-group">
-                            
+    function updateCountdown() {
+      const target = new Date('2027-01-01T00:00:00').getTime();
+      const now = new Date().getTime();
+      const diff = target - now;
+
+      if (diff <= 0) {
+        document.getElementById('nyCountdown').innerText = '🎉 SZCZĘŚLIWEGO NOWEGO ROKU 2027! 🎉';
+        return;
+      }
+      const h = Math.floor((diff / (1000 * 60 * 60)));
+      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('nyCountdown').innerText =
+        String(h).padStart(2, '0') + ' godz. ' +
+        String(m).padStart(2, '0') + ' min. ' +
+        String(s).padStart(2, '0') + ' sek.';
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
