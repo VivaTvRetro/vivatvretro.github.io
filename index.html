@@ -266,7 +266,7 @@
     </div>
 
     <div class="countdown-box" id="nyBox">
-      <div class="countdown-label">🥂 Odliczamy do Nowego Roku 2027 w VIVA Polska</div>
+      <div class="countdown-label">🥂 Odliczamy do Nowego Roku 2028 w VIVA Polska</div>
       <div class="countdown-timer" id="nyCountdown">Ładowanie zegara...</div>
     </div>
 
@@ -485,21 +485,24 @@
     updateStationStatus();
 
     function updateCountdown() {
-      const target = new Date('2027-01-01T00:00:00').getTime();
+      const target = new Date('2028-01-01T00:00:00').getTime();
       const now = new Date().getTime();
       const diff = target - now;
 
       if (diff <= 0) {
-        document.getElementById('nyCountdown').innerText = '🎉 SZCZĘŚLIWEGO NOWEGO ROKU 2027! 🎉';
+        document.getElementById('nyCountdown').innerText = '🎉 SZCZĘŚLIWEGO NOWEGO ROKU 2028! 🎉';
         return;
       }
-      const h = Math.floor((diff / (1000 * 60 * 60)));
-      const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-      const s = Math.floor((diff % (1000 * 60)) / 1000);
-      document.getElementById('nyCountdown').innerText =
-        String(h).padStart(2, '0') + ' godz. ' +
-        String(m).padStart(2, '0') + ' min. ' +
-        String(s).padStart(2, '0') + ' sek.';
+          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const s = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById('nyCountdown').innerText =
+      d + ' dni ' +
+      String(h).padStart(2, '0') + ' godz. ' +
+      String(m).padStart(2, '0') + ' min. ' +
+      String(s).padStart(2, '0') + ' sek.';
+
     }
     setInterval(updateCountdown, 1000);
     updateCountdown();
